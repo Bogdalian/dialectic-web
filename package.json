@@ -1,0 +1,10 @@
+{
+  "name": "dialectic-web",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.18" },
+  "scripts": {
+    "build": "node src/build.ts",
+    "start": "node src/serve.ts"
+  }
+}
