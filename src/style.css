@@ -156,12 +156,12 @@ a { color: inherit; }
 .council-masthead .toolbar :is(a, button)::before { content: none; }
 
 .council-site .chamber {
-  --council-ink: #e9edf3;
-  --council-muted: #c1c9d4;
-  --council-rule: #a4afbf40;
-  --council-input: #252b34;
-  --council-hover: #343e4a;
-  background: radial-gradient(ellipse at 50% 0%, #303844, #1d222b 65%);
+  --council-ink: #efeeec;
+  --council-muted: #c7c6c3;
+  --council-rule: #aaa9a64d;
+  --council-input: #303034;
+  --council-hover: #3b3b40;
+  background: radial-gradient(ellipse at 50% 0%, #2d2e32, #222326 72%);
 }
 
 [data-theme="light"] .council-site .chamber {
