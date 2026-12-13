@@ -82,7 +82,7 @@ a { color: inherit; }
   border: 0;
   color: inherit;
   background: transparent;
-  font: clamp(16px, 2.85cqw, 41px)/1 var(--navigation-font);
+  font: clamp(18px, 3.15cqw, 45px)/1 var(--navigation-font);
   text-decoration: none;
   cursor: pointer;
 }
