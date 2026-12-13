@@ -486,6 +486,7 @@ h1 {
   position: sticky;
   top: var(--panel-top);
   height: 46cqw;
+  margin-block-start: 43cqw;
   isolation: isolate;
 }
 
