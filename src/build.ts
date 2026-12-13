@@ -43,7 +43,7 @@ function wall(side: 'left' | 'right') {
 function page(title: string, content: string, back: string, current?: string) {
   const council = current === 'council';
   const links = Object.entries(sections).map(([id, label]) =>
-    `<a href="${id}.html"${id === current ? ' aria-current="page"' : ''}><span>${label}</span></a>`
+    `<a href="${id}.html"${id === current ? ' aria-current="page"' : ''}><span>${id === 'council' ? 'Зал<br>совещаний' : label}</span></a>`
   ).join('');
 
   return `<!doctype html>

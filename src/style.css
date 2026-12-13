@@ -536,7 +536,7 @@ h1 {
   transition: background-color 140ms ease;
 }
 
-.sections a[href="council.html"] { font-size: calc(var(--navigation-size) * .79); }
+.sections a[href="council.html"] { line-height: .9; }
 
 .sections a:hover, .sections a[aria-current] { background-color: #b6a48b27; }
 
