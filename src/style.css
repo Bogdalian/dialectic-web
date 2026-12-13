@@ -108,7 +108,29 @@ a { color: inherit; }
 .toolbar span { grid-row: 2; place-self: center; white-space: nowrap; }
 .toolbar .home-arch { margin-bottom: 15.7%; }
 
-.toolbar :is(a, button):hover { text-decoration: underline; }
+.toolbar :is(a, button)::before {
+  content: "";
+  position: absolute;
+  inset: 0 auto auto var(--arch-offset, 0%);
+  width: 33.333%;
+  height: 83.4%;
+  clip-path: polygon(
+    50% 1%, 61% 5%, 72% 11%, 81% 18%, 88% 26%, 94% 35%,
+    97% 44%, 97% 100%, 3% 100%, 3% 44%, 6% 35%, 12% 26%,
+    19% 18%, 28% 11%, 39% 5%
+  );
+  background: radial-gradient(ellipse at 50% 56%, #bddaff05 40%, #bddaff36 100%);
+  backdrop-filter: brightness(1.17);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 180ms ease-out;
+}
+
+.toolbar .home-arch { --arch-offset: 33.333%; }
+.toolbar button { --arch-offset: 66.667%; }
+.toolbar :is(a, button):is(:hover, :focus-visible)::before { opacity: 1; }
+.toolbar :is(a, button):active::before { backdrop-filter: brightness(1.05); }
+.toolbar :is(a, button):is(:hover, :focus-visible) span { text-decoration: underline; }
 
 :focus-visible {
   outline: 2px solid var(--focus);
@@ -436,6 +458,7 @@ h1 {
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .toolbar :is(a, button)::before,
   .sections a, .side-toggle span::before, .side-toggle span::after { transition: none; }
 }
 
