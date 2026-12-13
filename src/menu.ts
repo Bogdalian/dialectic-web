@@ -49,7 +49,6 @@ if (councilForm && councilLog && councilInput && councilStorage) {
       councilStorage.textContent = 'Браузер не смог сохранить реплику. Она видна до обновления страницы.';
     }
     showMessage(text);
-    councilLog.scrollTop = councilLog.scrollHeight;
     councilForm.reset();
     councilInput.focus();
   });

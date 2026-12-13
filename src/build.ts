@@ -95,8 +95,8 @@ function page(title: string, content: string, back: string, current?: string) {
 
 function councilRoom() {
   return `<section class="council-room" aria-labelledby="council-title">
+    <h1 id="council-title">Зал совещаний</h1>
     <div class="council-conversation">
-      <h1 id="council-title">Зал совещаний</h1>
       <div class="council-log" role="log" aria-label="Сообщения зала">
         <div class="council-message">
           <strong>Брат Артемий</strong>
