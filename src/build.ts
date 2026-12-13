@@ -14,6 +14,7 @@ const sections = {
   rules: 'Правила',
   players: 'Игроки',
   disputes: 'Диспуты',
+  council: 'Зал совещаний',
 };
 
 type Article = {
@@ -40,6 +41,7 @@ function wall(side: 'left' | 'right') {
 }
 
 function page(title: string, content: string, back: string, current?: string) {
+  const council = current === 'council';
   const links = Object.entries(sections).map(([id, label]) =>
     `<a href="${id}.html"${id === current ? ' aria-current="page"' : ''}><span>${label}</span></a>`
   ).join('');
@@ -55,13 +57,13 @@ function page(title: string, content: string, back: string, current?: string) {
   <script type="module" src="menu.js?v=${revision}"></script>
 </head>
 <body>
-  <div class="site">
-    <header class="masthead">
-      <img src="assets/header-restored.jpg" width="1526" height="1030" alt="">
+  <div class="site${council ? ' council-site' : ''}">
+    <header class="masthead${council ? ' council-masthead' : ''}">
+      ${council ? '<div class="council-lintel"></div><img src="assets/council-hall.jpg" width="1536" height="1024" alt="">' : '<img src="assets/header-restored.jpg" width="1526" height="1030" alt="">'}
       <a class="brand" href="index.html" aria-label="Клуб Di@gen, главная"><img src="assets/club-name.png" width="390" height="77" alt=""></a>
       <nav class="toolbar" aria-label="Управление страницей">
         <a href="${back}"><span>вернуть назад</span></a>
-        <a class="home-arch" href="index.html" aria-label="На главную"></a>
+        ${council ? '' : '<a class="home-arch" href="index.html" aria-label="На главную"></a>'}
         <button type="button" aria-controls="sections" aria-expanded="false"><span>открыть меню</span></button>
       </nav>
     </header>
@@ -89,6 +91,34 @@ function page(title: string, content: string, back: string, current?: string) {
   </div>
 </body>
 </html>`;
+}
+
+function councilRoom() {
+  return `<section class="council-room" aria-labelledby="council-title">
+    <div class="council-conversation">
+      <h1 id="council-title">Зал совещаний</h1>
+      <div class="council-log" role="log" aria-label="Сообщения зала">
+        <div class="council-message">
+          <strong>Брат Артемий</strong>
+          <p>Если верно, что добродетель есть знание о добродетели, а Сократ знает только то, что ничего не знает, то обладает ли сам Сократ добродетелью?</p>
+        </div>
+        <div class="council-message">
+          <strong>Брат Димоний</strong>
+          <p>Исходя из сказанного, можно допустить, что Сократ, по его же словам, не знает ничего, а значит, не знает, что есть добродетель. А значит, не обладает добродетелью?</p>
+        </div>
+      </div>
+      <form class="council-compose">
+        <label for="council-message">Реплика Ученика</label>
+        <textarea id="council-message" rows="3" maxlength="1200" required aria-describedby="council-storage"></textarea>
+        <button type="submit">Отправить</button>
+        <small id="council-storage">Демонстрация. Реплики сохраняются в этом браузере.</small>
+      </form>
+    </div>
+    <aside class="council-participants" aria-label="Роли в зале">
+      <figure><img src="assets/council-master.jpg" width="320" height="320" alt=""><figcaption>Мастер</figcaption></figure>
+      <figure><img src="assets/council-student.jpg" width="320" height="320" alt=""><figcaption>Ученик</figcaption></figure>
+    </aside>
+  </section>`;
 }
 
 function articlePage(article: Article) {
@@ -136,6 +166,9 @@ await Promise.all([
   writeFile(new URL('menu.js', dist), menuScript),
   ...articles.map(article => writeFile(new URL(`article-${article.number}.html`, dist), articlePage(article))),
   ...Object.entries(sections).map(([id, title]) => {
+    if (id === 'council') {
+      return writeFile(new URL('council.html', dist), page(title, councilRoom(), 'index.html', id));
+    }
     const links = articles.filter(article => article.section === id).map(article =>
       `<li><a href="article-${article.number}.html">Статья ${article.number}. ${escape(article.title)}</a></li>`
     ).join('');

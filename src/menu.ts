@@ -6,6 +6,55 @@ const site = document.querySelector('.site');
 const themeToggle = document.querySelector('.theme-toggle');
 const root = document.documentElement;
 
+const councilForm = document.querySelector('.council-compose');
+const councilLog = document.querySelector('.council-log');
+const councilInput = document.querySelector('#council-message');
+const councilStorage = document.querySelector('#council-storage');
+
+if (councilForm && councilLog && councilInput && councilStorage) {
+  const key = 'diagen-council-student';
+  const messages = [];
+
+  function showMessage(text) {
+    const message = document.createElement('div');
+    message.className = 'council-message council-student';
+    const author = document.createElement('strong');
+    author.textContent = 'Ученик';
+    const body = document.createElement('p');
+    body.textContent = text;
+    message.append(author, body);
+    councilLog.append(message);
+  }
+
+  try {
+    const saved = JSON.parse(localStorage.getItem(key) ?? '[]');
+    if (Array.isArray(saved)) {
+      messages.push(...saved.filter(text => typeof text === 'string').slice(-100));
+    }
+  } catch {}
+  messages.forEach(showMessage);
+
+  councilForm.addEventListener('submit', event => {
+    event.preventDefault();
+    const text = councilInput.value.trim();
+    if (!text) {
+      councilInput.focus();
+      return;
+    }
+    messages.push(text);
+    if (messages.length > 100) messages.shift();
+    try {
+      localStorage.setItem(key, JSON.stringify(messages));
+    } catch {
+      councilStorage.textContent = 'Браузер не смог сохранить реплику. Она видна до обновления страницы.';
+    }
+    showMessage(text);
+    councilLog.scrollTop = councilLog.scrollHeight;
+    councilForm.reset();
+    councilInput.focus();
+  });
+}
+
 if (themeToggle) {
   const syncTheme = () => themeToggle.setAttribute('aria-pressed', String(root.dataset.theme === 'light'));
   syncTheme();
