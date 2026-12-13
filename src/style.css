@@ -491,6 +491,7 @@ h1 {
 
 .sections-panel {
   position: sticky;
+  z-index: 2;
   top: min(0px, calc(100dvh - var(--panel-height)));
   height: var(--panel-height);
 }
@@ -509,15 +510,8 @@ h1 {
 
 .sections-crown {
   position: absolute;
-  z-index: 2;
   inset: 0;
   pointer-events: none;
-}
-
-.sections-crown-position {
-  position: sticky;
-  top: min(0px, calc(100dvh - 88cqw));
-  height: 102.03cqw;
 }
 
 .sections-crown .wall > span { display: none; }

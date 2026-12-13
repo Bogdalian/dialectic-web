@@ -71,11 +71,11 @@ function page(title: string, content: string, back: string, current?: string) {
       ${wall('left')}
       ${wall('right')}
       <nav id="sections" class="sections" aria-label="Разделы клуба" hidden>
-        <div class="sections-panel"><div class="sections-links">${links}</div></div>
-        ${wall('right')}
-        <div class="sections-crown" aria-hidden="true">
-          <div class="sections-crown-position">${wall('right')}</div>
+        <div class="sections-panel">
+          <div class="sections-links">${links}</div>
+          <div class="sections-crown" aria-hidden="true">${wall('right')}</div>
         </div>
+        ${wall('right')}
       </nav>
       <main>${content}</main>
     </div>
