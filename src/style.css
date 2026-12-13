@@ -14,6 +14,7 @@
   --control-ink: #f0ebdf;
   --control-border: #726d77;
   --focus: #e2e8ff;
+  --navigation-font: Gabriola, Georgia, serif;
 }
 
 :root[data-theme="light"] {
@@ -81,8 +82,7 @@ a { color: inherit; }
   border: 0;
   color: inherit;
   background: transparent;
-  font: inherit;
-  font-size: clamp(12px, 2.35cqw, 34px);
+  font: clamp(16px, 2.85cqw, 41px)/1 var(--navigation-font);
   text-decoration: none;
   cursor: pointer;
 }
@@ -111,7 +111,7 @@ a { color: inherit; }
   inset-block: 0;
   width: var(--wall-width);
   pointer-events: none;
-  background: url(assets/masonry-restored.png) repeat-y left top / 73% auto;
+  background: url(assets/masonry.png) repeat-y left top / 73% auto;
 }
 
 .wall-left { left: 0; }
@@ -128,8 +128,8 @@ a { color: inherit; }
 .wall::before {
   content: "";
   z-index: 1;
-  top: calc(var(--wall-width) * 413 / 204);
-  height: calc(var(--wall-width) * 487 / 204);
+  top: calc(var(--wall-width) * 365 / 204);
+  height: calc(var(--wall-width) * 535 / 204);
   aspect-ratio: 510 / 1415;
   background: url(assets/gargoyle.png) center / contain no-repeat;
 }
@@ -390,7 +390,7 @@ h1 {
   display: grid;
   place-items: center;
   color: #f5f2ee;
-  font: italic 2.95cqw/1 Georgia, serif;
+  font: 3.5cqw/1 var(--navigation-font);
   text-decoration: none;
   text-shadow: 0 1px 3px #000;
   border-radius: 2px;
@@ -422,7 +422,6 @@ h1 {
   .toolbar a, .toolbar button { width: auto; padding-inline: 6px; }
 
   .chamber {
-    --wall-width: clamp(22px, 8.5cqw, 64px);
     --content-gutter: calc(var(--wall-width) + 10px);
     min-height: 60cqw;
   }
