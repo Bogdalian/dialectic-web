@@ -119,8 +119,7 @@ a { color: inherit; }
     97% 44%, 97% 100%, 3% 100%, 3% 44%, 6% 35%, 12% 26%,
     19% 18%, 28% 11%, 39% 5%
   );
-  background: radial-gradient(ellipse at 50% 56%, #bddaff05 40%, #bddaff36 100%);
-  backdrop-filter: brightness(1.17);
+  background: radial-gradient(ellipse at 50% 56%, #c6dfff18 42%, #c6dfff54 100%);
   opacity: 0;
   pointer-events: none;
   transition: opacity 180ms ease-out;
@@ -129,7 +128,7 @@ a { color: inherit; }
 .toolbar .home-arch { --arch-offset: 33.333%; }
 .toolbar button { --arch-offset: 66.667%; }
 .toolbar :is(a, button):is(:hover, :focus-visible)::before { opacity: 1; }
-.toolbar :is(a, button):active::before { backdrop-filter: brightness(1.05); }
+.toolbar :is(a, button):active::before { opacity: .7; }
 .toolbar :is(a, button):is(:hover, :focus-visible) span { text-decoration: underline; }
 
 :focus-visible {
