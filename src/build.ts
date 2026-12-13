@@ -60,8 +60,9 @@ function page(title: string, content: string, back: string, current?: string) {
       <img src="assets/header-restored.jpg" width="1526" height="1030" alt="">
       <a class="brand" href="index.html" aria-label="Клуб Di@gen, главная"><img src="assets/club-name.png" width="390" height="77" alt=""></a>
       <nav class="toolbar" aria-label="Управление страницей">
-        <a href="${back}">вернуть назад</a>
-        <button type="button" aria-controls="sections" aria-expanded="false">открыть меню</button>
+        <a href="${back}"><span>вернуть назад</span></a>
+        <a class="home-arch" href="index.html" aria-label="На главную"></a>
+        <button type="button" aria-controls="sections" aria-expanded="false"><span>открыть меню</span></button>
       </nav>
     </header>
     <div class="chamber">

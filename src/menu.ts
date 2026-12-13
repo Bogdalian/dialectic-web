@@ -1,5 +1,5 @@
 const toggles = document.querySelectorAll('button[aria-controls="sections"]');
-const toolbarToggle = document.querySelector('.toolbar button');
+const toolbarLabel = document.querySelector('.toolbar button span');
 const sideToggle = document.querySelector('.side-toggle');
 const menu = document.getElementById('sections');
 const site = document.querySelector('.site');
@@ -17,7 +17,7 @@ if (themeToggle) {
   });
 }
 
-if (menu && site && toolbarToggle && sideToggle) {
+if (menu && site && toolbarLabel && sideToggle) {
   let opener = sideToggle;
 
   function setMenu(open) {
@@ -29,7 +29,7 @@ if (menu && site && toolbarToggle && sideToggle) {
     site.classList.toggle('menu-open', open);
     menu.hidden = !open;
     const label = open ? 'Закрыть меню' : 'Открыть меню';
-    toolbarToggle.textContent = label.toLowerCase();
+    toolbarLabel.textContent = label.toLowerCase();
     sideToggle.setAttribute('aria-label', label);
     toggles.forEach(toggle => toggle.setAttribute('aria-expanded', String(open)));
 
