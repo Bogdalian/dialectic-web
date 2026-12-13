@@ -1,3 +1,21 @@
+@font-face {
+  font-family: "Cormorant Infant";
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+  src: url(assets/fonts/cormorant-infant-cyrillic.woff2) format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+
+@font-face {
+  font-family: "Cormorant Infant";
+  font-style: italic;
+  font-weight: 500;
+  font-display: swap;
+  src: url(assets/fonts/cormorant-infant-latin.woff2) format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 :root {
   color-scheme: dark;
   --surround: #101013;
@@ -14,7 +32,7 @@
   --control-ink: #f0ebdf;
   --control-border: #726d77;
   --focus: #e2e8ff;
-  --navigation-font: Gabriola, Georgia, serif;
+  --navigation-font: "Cormorant Infant", Georgia, serif;
 }
 
 :root[data-theme="light"] {
@@ -82,7 +100,7 @@ a { color: inherit; }
   border: 0;
   color: inherit;
   background: transparent;
-  font: clamp(18px, 3.15cqw, 45px)/1 var(--navigation-font);
+  font: italic 500 clamp(18px, 3.15cqw, 45px)/1 var(--navigation-font);
   text-decoration: none;
   cursor: pointer;
 }
@@ -390,7 +408,7 @@ h1 {
   display: grid;
   place-items: center;
   color: #f5f2ee;
-  font: 3.5cqw/1 var(--navigation-font);
+  font: italic 500 3.5cqw/1 var(--navigation-font);
   text-decoration: none;
   text-shadow: 0 1px 3px #000;
   border-radius: 2px;
